@@ -1,48 +1,41 @@
-import { ShieldCheck } from "lucide-react";
-
 /**
- * Dark Rounded Window Card (matching reference terminal/window aesthetic)
- * Displays the existing Operating Model content in a crisp dark frame.
+ * Operating Model Horizontal Bar
+ * Styled as a clean, elevated white horizontal bar with vertical hairline dividers
+ * matching the architectural floating strip pattern while keeping existing text verbatim.
  */
 export default function CodeWindow() {
   return (
-    <div className="w-full max-w-3xl mx-auto rounded-2xl bg-brand-navy-dark text-white shadow-2xl border border-white/10 overflow-hidden text-left">
-      {/* Window Chrome Bar */}
-      <div className="px-4 py-3 bg-white/[0.03] border-b border-white/10 flex items-center justify-between">
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-        </div>
-        <span className="text-[11px] font-mono text-slate-400 tracking-wide">
+    <div className="w-full rounded-2xl bg-white border border-black/8 shadow-[0_12px_40px_rgba(11,31,51,0.06)] overflow-hidden text-left">
+      <div className="px-6 sm:px-8 py-3 border-b border-black/6 bg-brand-gray-surface/70 flex items-center justify-between">
+        <span className="text-[11px] font-medium tracking-[0.08em] uppercase text-brand-text-light">
           Operating Model
         </span>
-        <ShieldCheck className="w-4 h-4 text-brand-orange" />
       </div>
 
-      {/* Monospace / Structured Body */}
-      <div className="p-6 sm:p-8 font-mono text-xs sm:text-sm space-y-4">
-        <div>
-          <div className="text-brand-orange-light font-semibold">
+      <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-black/8">
+        <div className="p-6 sm:px-8 sm:py-6 space-y-1.5">
+          <div className="text-xs font-mono font-semibold text-brand-navy tracking-tight">
             01 // Public &amp; Private Markets
           </div>
-          <div className="text-slate-300 mt-1 leading-relaxed">
+          <div className="text-sm text-brand-text-muted leading-relaxed">
             Listed equities, PE/VC, AIFs &amp; unlisted company evaluations
           </div>
         </div>
-        <div className="border-t border-white/10 pt-4">
-          <div className="text-brand-orange-light font-semibold">
+
+        <div className="p-6 sm:px-8 sm:py-6 space-y-1.5">
+          <div className="text-xs font-mono font-semibold text-brand-navy tracking-tight">
             02 // Decision-Ready Deliverables
           </div>
-          <div className="text-slate-300 mt-1 leading-relaxed">
+          <div className="text-sm text-brand-text-muted leading-relaxed">
             IC memos, integrated financial models &amp; diligence packs
           </div>
         </div>
-        <div className="border-t border-white/10 pt-4">
-          <div className="text-brand-orange-light font-semibold">
+
+        <div className="p-6 sm:px-8 sm:py-6 space-y-1.5">
+          <div className="text-xs font-mono font-semibold text-brand-navy tracking-tight">
             03 // Priority Markets
           </div>
-          <div className="text-slate-300 mt-1 leading-relaxed">
+          <div className="text-sm text-brand-text-muted leading-relaxed">
             Serving investment teams across India, the Middle East &amp; Singapore
           </div>
         </div>

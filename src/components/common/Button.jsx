@@ -19,24 +19,24 @@ export default function Button({
   ...props
 }) {
   const baseStyles =
-    "inline-flex items-center justify-center font-bold font-heading rounded-full transition-all duration-200 cursor-pointer active:scale-95 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed select-none";
+    "inline-flex items-center justify-center font-semibold font-heading rounded-full transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed select-none whitespace-nowrap";
 
   const variants = {
     primary:
-      "bg-[#FF5500] hover:bg-[#FF661A] text-white shadow-md shadow-[#FF5500]/20 hover:shadow-[#FF5500]/30",
+      "bg-brand-navy hover:bg-brand-slate text-white",
     navy:
-      "bg-[#002244] hover:bg-[#FF5500] text-white shadow-md shadow-[#002244]/15 hover:shadow-[#FF5500]/25",
+      "bg-brand-navy hover:bg-brand-slate text-white",
     secondary:
-      "bg-white hover:bg-slate-50 text-[#002244] border border-black/[0.08] shadow-xs",
+      "bg-white hover:bg-brand-gray-surface text-brand-navy border border-black/15",
     outline:
-      "bg-transparent hover:bg-black/5 text-[#002244] border border-[#002244]/30",
+      "bg-transparent hover:bg-brand-gray-surface text-brand-navy border border-black/20",
     white:
-      "bg-white hover:bg-[#FF5500] text-[#002244] hover:text-white shadow-md",
+      "bg-white hover:bg-slate-100 text-brand-navy",
   };
 
   const sizes = {
-    sm: "px-4 py-2 text-xs gap-1.5",
-    md: "px-6 py-3 text-xs gap-2 tracking-wide",
+    sm: "px-5 py-2 text-xs gap-1.5",
+    md: "px-6 py-2.5 text-xs gap-2",
     lg: "px-7 py-3.5 text-sm gap-2.5",
   };
 

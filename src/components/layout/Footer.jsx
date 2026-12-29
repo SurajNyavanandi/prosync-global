@@ -69,45 +69,45 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-brand-navy text-white border-t border-white/10 font-body antialiased mt-auto">
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-10 pb-8">
-        {/* Main Grid: Minimalistic Institutional Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+    <footer className="w-full bg-brand-navy text-white font-body antialiased mt-auto">
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-5 pb-4">
+        {/* Main Grid: Ultra-Compact Institutional Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-3 pb-4 border-b border-white/12 items-start">
           {/* Column 1: Brand & Positioning */}
-          <div className="lg:col-span-4 space-y-3.5">
-            <Link to="/" className="inline-flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-lg overflow-hidden bg-white p-0.5 flex items-center justify-center">
+          <div className="lg:col-span-4 space-y-1">
+            <Link to="/" className="inline-flex items-center gap-1.5 group">
+              <div className="w-5 h-5 rounded overflow-hidden bg-white p-0.5 flex items-center justify-center">
                 <img
                   src={globalCompanyData.iconUrl}
                   alt="Prosync Global"
                   className="w-full h-full object-contain"
                 />
               </div>
-              <span className="text-xl font-black font-heading tracking-tight text-white uppercase">
-                PROSYNC <span className="text-brand-orange">GLOBAL</span>
+              <span className="text-sm font-semibold font-heading tracking-[-0.02em] text-white">
+                Prosync <span className="font-normal text-slate-300">Global</span>
               </span>
             </Link>
 
-            <p className="text-xs font-semibold font-heading text-slate-200">
+            <p className="text-[11px] font-medium font-heading text-slate-200 leading-tight">
               {globalCompanyData.tagline}
             </p>
 
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
+            <p className="text-[11px] text-slate-400 leading-[1.35] max-w-sm">
               An institutional investment research and decision-support partner for family offices, AIFs, private equity and venture capital firms, asset managers, hedge funds, and investment advisors.
             </p>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="lg:col-span-2 space-y-2.5">
-            <h4 className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-300 font-bold">
+          {/* Column 2: Quick Links (2-column compact grid) */}
+          <div className="lg:col-span-2 space-y-1">
+            <h4 className="text-[10px] font-medium tracking-[0.08em] uppercase text-slate-400">
               Navigation
             </h4>
-            <ul className="space-y-1.5">
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-0.5">
               {quickLinks.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-xs text-slate-300 hover:text-brand-orange transition-colors leading-snug inline-block"
+                    className="text-[11px] text-slate-300 hover:text-white transition-colors leading-tight inline-block"
                   >
                     {link.label}
                   </Link>
@@ -116,17 +116,17 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Six Service Verticals */}
-          <div className="lg:col-span-3 space-y-2.5">
-            <h4 className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-300 font-bold">
+          {/* Column 3: Six Service Verticals (2-column compact grid) */}
+          <div className="lg:col-span-4 space-y-1">
+            <h4 className="text-[10px] font-medium tracking-[0.08em] uppercase text-slate-400">
               Research Verticals
             </h4>
-            <ul className="space-y-1.5">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-0.5">
               {SERVICE_VERTICALS.map((service) => (
                 <li key={service.slug}>
                   <Link
                     to={service.to}
-                    className="text-xs text-slate-300 hover:text-brand-orange transition-colors leading-snug inline-block"
+                    className="text-[11px] text-slate-300 hover:text-white transition-colors leading-tight inline-block"
                   >
                     {service.title}
                   </Link>
@@ -136,53 +136,51 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Connect & Social */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-300 font-bold">
+          <div className="lg:col-span-2 space-y-1.5">
+            <h4 className="text-[10px] font-medium tracking-[0.08em] uppercase text-slate-400">
               Connect
             </h4>
 
-            <div className="flex items-center gap-2 text-xs">
-              <Mail className="w-3.5 h-3.5 text-brand-orange shrink-0" />
+            <div className="flex items-center gap-1.5 text-[11px]">
+              <Mail className="w-3 h-3 text-slate-400 shrink-0" />
               <a
                 href={`mailto:${globalCompanyData.email}`}
-                className="text-slate-200 hover:text-brand-orange hover:underline font-medium transition-colors"
+                className="text-slate-200 hover:text-white hover:underline font-medium transition-colors truncate"
               >
                 {globalCompanyData.email}
               </a>
             </div>
 
-            <div className="pt-1 space-y-2">
-              <h4 className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-300 font-bold">
+            <div className="flex items-center gap-1.5 pt-0.5">
+              <h4 className="text-[10px] font-medium tracking-[0.08em] uppercase text-slate-400 mr-1">
                 Social
               </h4>
-              <div className="flex items-center gap-2.5">
-                {socialLinks.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      aria-label={item.label}
-                      {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      onClick={item.href === "#" ? (e) => e.preventDefault() : undefined}
-                      className="w-8 h-8 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center text-slate-200 hover:border-brand-orange hover:text-brand-orange hover:bg-white/10 transition-colors"
-                    >
-                      <Icon className="w-4 h-4" />
-                    </a>
-                  );
-                })}
-              </div>
+              {socialLinks.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    aria-label={item.label}
+                    {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    onClick={item.href === "#" ? (e) => e.preventDefault() : undefined}
+                    className="w-6 h-6 rounded-full bg-white/6 border border-white/15 flex items-center justify-center text-slate-300 hover:border-white/40 hover:text-white hover:bg-white/12 transition-colors"
+                  >
+                    <Icon className="w-3 h-3" />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <div className="font-mono text-[11px]">
+        <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400 leading-none">
+          <div>
             © {new Date().getFullYear()} Prosync Global. All rights reserved.
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
+          <div className="flex flex-wrap items-center gap-3 font-medium">
             <Link to="/privacy-policy" className="hover:text-white hover:underline transition-colors">
               Privacy Policy
             </Link>

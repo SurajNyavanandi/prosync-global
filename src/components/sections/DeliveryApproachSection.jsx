@@ -1,34 +1,42 @@
-import { Section, SectionHeader, Reveal } from "../common";
-import { Card, CardHeader, CardTitle, CardDescription } from "../ui";
+import { Section, SectionHeader, ZigzagRow } from "../common";
+import { Card } from "../ui";
 import { DELIVERY_STEPS } from "../../data/homeData";
+const zigzagResearch = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798546005/prosync-global/zigzag_research_1798545069205.jpg";
 
 export default function DeliveryApproachSection() {
   return (
-    <Section variant="navy-dark" containerClassName="space-y-12">
-      <SectionHeader
-        dark
-        eyebrow="Delivery Approach"
-        title="Structured Like an Internal Research Desk"
-        subtitle="Disciplined workflow alignment from mandate scoping through senior analytical verification."
-      />
+    <Section variant="surface">
+      <ZigzagRow
+        image={zigzagResearch}
+        imageAlt="Minimalist executive boardroom overlooking city skyline"
+        reverse={true}
+      >
+        <div className="space-y-7">
+          <SectionHeader
+            eyebrow="Delivery Approach"
+            title="Structured Like an Internal Research Desk"
+            subtitle="Disciplined workflow alignment from mandate scoping through senior analytical verification."
+          />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {DELIVERY_STEPS.map((item, idx) => (
-          <Reveal key={item.step} delay={idx * 60}>
-            <Card className="h-full glass-card-dark text-white border-white/12 hover:border-brand-orange/50 hover:-translate-y-0.5">
-              <CardHeader className="space-y-3">
-                <span className="text-xs font-mono font-bold text-brand-orange-light tracking-widest">
-                  STEP {item.step}
+          <div className="space-y-3.5">
+            {DELIVERY_STEPS.map((item) => (
+              <Card key={item.step} className="p-4 sm:p-5 flex items-start gap-4">
+                <span className="w-9 h-9 rounded-full bg-brand-navy text-white text-xs font-semibold font-mono tabular-nums flex items-center justify-center shrink-0 mt-0.5">
+                  {item.step}
                 </span>
-                <CardTitle className="text-lg text-white">{item.title}</CardTitle>
-                <CardDescription className="text-xs sm:text-sm text-slate-300">
-                  {item.description}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </Reveal>
-        ))}
-      </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-heading font-semibold text-brand-navy leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-neutral-600 leading-[1.6]">
+                    {item.description}
+                  </p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </ZigzagRow>
     </Section>
   );
 }

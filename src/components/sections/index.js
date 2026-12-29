@@ -6,3 +6,4 @@ export { default as ClientSegmentsSection } from "./ClientSegmentsSection";
 export { default as DeliveryApproachSection } from "./DeliveryApproachSection";
 export { default as WhyProsyncSection } from "./WhyProsyncSection";
 export { default as FeaturedInsightsSection } from "./FeaturedInsightsSection";
+export { default as ContactForm } from "./ContactForm";

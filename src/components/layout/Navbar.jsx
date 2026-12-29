@@ -39,68 +39,67 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-3 left-4 right-4 z-40 pointer-events-none">
-      <div
-        className={`pointer-events-auto w-full max-w-6xl mx-auto px-4 sm:px-6 rounded-2xl transition-all duration-300 border border-black/8 flex items-center justify-between gap-4 ${
-          isScrolled
-            ? "py-2.5 bg-white/90 backdrop-blur-xl shadow-md"
-            : "py-3 bg-white/80 backdrop-blur-md shadow-sm"
-        }`}
-      >
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 border-b ${
+        isScrolled
+          ? "bg-white/95 backdrop-blur-md border-black/10"
+          : "bg-white border-black/8"
+      }`}
+    >
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 h-[72px] flex items-center justify-between gap-6">
         {/* Brand Wordmark & Logo */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 sm:gap-3 group shrink-0 select-none py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-xl"
+          className="flex items-center gap-2.5 group shrink-0 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy rounded-lg whitespace-nowrap"
           aria-label="Prosync Global Home"
         >
-          <div className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 flex items-center justify-center rounded-xl bg-white shadow-2xs border border-black/6 p-0.5">
-            <img
-              src={globalCompanyData.iconUrl}
-              alt="Prosync Global Logo"
-              className="w-full h-full object-contain rounded-lg"
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-[17px] sm:text-xl font-bold font-heading tracking-tight text-brand-navy group-hover:text-brand-orange transition-colors duration-200 leading-none">
-              Prosync
-            </span>
-            <span className="text-[9px] sm:text-[10px] font-mono tracking-[0.22em] text-brand-orange uppercase mt-0.5 font-semibold">
-              Global
-            </span>
-          </div>
+          <img
+            src={globalCompanyData.iconUrl}
+            alt="Prosync Global Logo"
+            className="h-7 w-7 object-contain shrink-0"
+          />
+          <span className="text-[19px] font-semibold font-heading tracking-[-0.025em] text-brand-navy">
+            Prosync <span className="font-normal text-brand-text-muted">Global</span>
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-7 xl:gap-9" aria-label="Main Navigation">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 h-full" aria-label="Main Navigation">
           {NAV_LINKS.map((link) => {
             const active = isActiveLink(link.to);
             return (
               <Link
                 key={link.to}
                 to={link.to}
-                className={`text-sm font-medium transition-colors duration-200 select-none whitespace-nowrap rounded-md px-1.5 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
+                className={`relative h-full inline-flex items-center text-sm font-medium transition-colors duration-200 select-none whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                   active
-                    ? "text-brand-orange font-semibold"
-                    : "text-brand-text-dark hover:text-brand-orange"
+                    ? "text-brand-navy"
+                    : "text-brand-text-light hover:text-brand-navy"
                 }`}
               >
                 {link.label}
+                {active && (
+                  <span
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand-navy"
+                    aria-hidden="true"
+                  />
+                )}
               </Link>
             );
           })}
         </nav>
 
         {/* Desktop Right CTA + Cross-link */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-4 shrink-0">
           <a
             href={globalCompanyData.indiaDomain}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("cross_link_click", { target: "prosyncindia", location: "header" })}
-            className="text-xs font-medium text-brand-text-light hover:text-brand-navy transition-colors inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-black/8 bg-white/85 shadow-2xs hover:shadow-xs"
+            className="hidden xl:inline-flex text-xs font-medium text-brand-text-light hover:text-brand-navy transition-colors items-center gap-1.5 whitespace-nowrap"
             title="Visit Prosync India"
           >
-            <Globe className="w-3.5 h-3.5 text-brand-navy" />
+            <Globe className="w-3.5 h-3.5" />
             <span>Prosync India</span>
           </a>
 

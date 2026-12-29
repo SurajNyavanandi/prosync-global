@@ -11,16 +11,16 @@ export default function Section({
 }) {
   const variants = {
     light: "bg-white text-brand-text-dark",
-    surface: "bg-brand-gray-surface border-y border-black/5 text-brand-text-dark",
-    navy: "bg-gradient-to-br from-brand-navy via-brand-navy to-brand-navy-dark text-white",
-    "navy-dark": "bg-gradient-to-b from-brand-navy-dark to-brand-navy text-white",
-    hero: "relative overflow-hidden bg-gradient-to-b from-slate-50/90 via-white to-white border-b border-black/5 fintech-grid-bg",
+    surface: "bg-brand-gray-surface border-y border-black/6 text-brand-text-dark",
+    navy: "bg-brand-navy text-white",
+    "navy-dark": "bg-brand-navy text-white",
+    hero: "bg-brand-gray-surface border-b border-black/6",
   };
 
   return (
     <section
       id={id}
-      className={`py-16 sm:py-20 px-5 sm:px-8 ${variants[variant] || variants.light} ${className}`}
+      className={`py-20 sm:py-24 px-6 sm:px-10 lg:px-12 ${variants[variant] || variants.light} ${className}`}
     >
       <div className={`max-w-7xl mx-auto ${containerClassName}`}>{children}</div>
     </section>

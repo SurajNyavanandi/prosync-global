@@ -8,3 +8,4 @@ export { default as ScrollToTop } from "./ScrollToTop";
 export { default as Section } from "./Section";
 export { default as SectionHeader } from "./SectionHeader";
 export { default as SEO } from "./SEO";
+export { default as ZigzagRow } from "./ZigzagRow";

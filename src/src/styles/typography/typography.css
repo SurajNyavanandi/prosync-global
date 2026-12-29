@@ -1,0 +1,119 @@
+/**
+ * Prosync Global Institutional Typography System
+ * Clean SF Pro / Inter font stack + Refined thin-to-medium font weights + Tight tracking
+ */
+
+@layer utilities {
+  .font-heading {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono-data {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-feature-settings: "tnum" 1, "zero" 1;
+  }
+
+  .type-hero {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+    font-weight: 600;
+    line-height: 1.07;
+    letter-spacing: -0.035em;
+    color: #0B1F33;
+    text-wrap: balance;
+  }
+
+  .type-section-title {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: clamp(1.875rem, 3vw, 2.625rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #0B1F33;
+    text-wrap: balance;
+  }
+
+  .type-subheading {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: #0B1F33;
+  }
+
+  .type-card-title {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: #0B1F33;
+  }
+
+  .type-eyebrow {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6B7280;
+  }
+
+  .type-body-lead {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+    font-weight: 400;
+    line-height: 1.65;
+    color: #4B5563;
+  }
+
+  .type-body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #4B5563;
+  }
+
+  .type-body-sm {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #6B7280;
+  }
+
+  .type-metric {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .type-nav {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .type-btn {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+  }
+
+  .type-caption {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+}

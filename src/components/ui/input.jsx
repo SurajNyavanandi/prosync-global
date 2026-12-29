@@ -6,7 +6,7 @@ const Input = React.forwardRef(({ className, type, ...props }, ref) => {
     <input
       type={type}
       className={cn(
-        "flex h-10 w-full rounded-xl border border-black/15 bg-white px-3.5 py-2 text-sm text-brand-text-dark placeholder:text-brand-text-light/70 transition-colors focus-visible:outline-none focus-visible:border-brand-orange focus-visible:ring-2 focus-visible:ring-brand-orange/20 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-12 w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm text-brand-text-dark placeholder:text-neutral-400 transition-colors focus-visible:outline-none focus-visible:border-brand-navy focus-visible:ring-1 focus-visible:ring-brand-navy/15 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       ref={ref}

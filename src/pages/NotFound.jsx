@@ -1,5 +1,6 @@
+import { Link } from "react-router-dom";
 import { PageLayout } from "../components/layout/PageLayout";
-import { SectionHeader, Button } from "../components/common";
+import { Button } from "../components/ui";
 
 export default function NotFound() {
   return (
@@ -9,15 +10,19 @@ export default function NotFound() {
       canonical="https://global.prosyncindia.com/"
       noindex
     >
-      <section className="py-20 px-5 sm:px-8 max-w-3xl mx-auto text-center space-y-6">
-        <SectionHeader
-          centered
-          eyebrow="404"
-          title="Page Not Found"
-          subtitle="The page you are looking for does not exist or has been moved."
-        />
-        <Button to="/" variant="navy">
-          Back to Prosync Global
+      <section className="py-16 sm:py-24 px-6 sm:px-10 lg:px-12 bg-neutral-50 border-b border-neutral-200/80">
+        <div className="max-w-3xl mx-auto text-center space-y-4">
+          <p className="text-xs font-mono text-neutral-500">404</p>
+          <h1 className="type-hero text-brand-navy">Page Not Found</h1>
+          <p className="type-body-lead text-neutral-600">
+            The page you are looking for does not exist or has been moved.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16 px-6 sm:px-10 lg:px-12 bg-white text-center">
+        <Button asChild variant="navy" size="lg">
+          <Link to="/">Back to Prosync Global</Link>
         </Button>
       </section>
     </PageLayout>

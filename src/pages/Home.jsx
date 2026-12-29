@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { PageLayout } from "../components/layout/PageLayout";
-import { Button, SectionHeader } from "../components/common";
+import { Button, Section, SectionHeader, ZigzagRow } from "../components/common";
 import {
   HomeHero,
   ServiceVerticalsGrid,
@@ -9,6 +9,7 @@ import {
   WhyProsyncSection,
   FeaturedInsightsSection,
 } from "../components/sections";
+const ctaArchitecture = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798545999/prosync-global/cta_architecture_1798543817296.jpg";
 import {
   trackEvent,
   buildOrganizationSchema,
@@ -32,22 +33,25 @@ export default function Home() {
       <WhyProsyncSection />
       <FeaturedInsightsSection />
 
-      {/* Bottom Mandate CTA Band: Wide Rounded Dark Navy Card */}
-      <section className="py-16 sm:py-20 px-5 sm:px-8 bg-white">
-        <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-brand-navy via-brand-navy to-brand-navy-dark text-white p-8 sm:p-12 shadow-2xl border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <SectionHeader
-            dark
-            eyebrow="Start a Conversation"
-            title="Scale Your Research Bandwidth"
-            subtitle="Discuss dedicated analyst support, IC memo preparation, or transaction diligence with our team."
-          />
-          <div className="flex flex-wrap gap-3 shrink-0 w-full md:w-auto">
+      {/* Closing CTA Zigzag Row (Text Left, Architectural Image Right) */}
+      <Section variant="light">
+        <ZigzagRow
+          image={ctaArchitecture}
+          imageAlt="Sunlit minimalist limestone wall beside dark-framed window"
+          reverse={true}
+        >
+          <div className="space-y-6">
+            <SectionHeader
+              eyebrow="Start a Conversation"
+              title="Scale Your Research Bandwidth"
+              subtitle="Discuss dedicated analyst support, IC memo preparation, or transaction diligence with our team."
+            />
             <Button
               to="/contact"
-              variant="primary"
+              variant="navy"
               size="lg"
               icon={ArrowUpRight}
-              className="w-full md:w-auto"
+              className="active:scale-[0.98]"
               onClick={() =>
                 trackEvent("cta_click", {
                   cta: "discuss_research_requirements",
@@ -58,8 +62,8 @@ export default function Home() {
               Discuss Your Research Requirements
             </Button>
           </div>
-        </div>
-      </section>
+        </ZigzagRow>
+      </Section>
     </PageLayout>
   );
 }

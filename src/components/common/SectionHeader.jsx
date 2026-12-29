@@ -25,10 +25,14 @@ export default function SectionHeader({
           : "max-w-2xl"
       } ${className}`}
     >
-      <div className={`space-y-2 ${centered ? "text-center" : "text-left"}`}>
+      <div className={`space-y-3 ${centered ? "text-center" : "text-left"}`}>
         {eyebrow && (
           <Reveal delay={40}>
-            <span className="text-xs font-mono font-bold text-[#FF5500] uppercase tracking-[0.2em] block mb-2">
+            <span
+              className={`text-xs font-medium tracking-[0.08em] uppercase block ${
+                dark ? "text-slate-300" : "text-brand-text-light"
+              }`}
+            >
               {eyebrow}
             </span>
           </Reveal>
@@ -37,8 +41,8 @@ export default function SectionHeader({
         {title && (
           <Reveal delay={80}>
             <h2
-              className={`text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight font-heading leading-[1.15] ${
-                dark ? "text-white" : "text-[#002244]"
+              className={`text-3xl sm:text-4xl lg:text-[2.625rem] font-semibold tracking-[-0.03em] font-heading leading-[1.12] [text-wrap:balance] ${
+                dark ? "text-white" : "text-brand-navy"
               } ${titleClassName}`}
             >
               {title}
@@ -49,8 +53,8 @@ export default function SectionHeader({
         {subtitle && (
           <Reveal delay={120}>
             <p
-              className={`text-base sm:text-lg font-normal font-body leading-relaxed pt-1 ${
-                dark ? "text-slate-300" : "text-[#52525B]"
+              className={`text-base sm:text-[1.0625rem] font-normal font-body leading-[1.65] pt-0.5 ${
+                dark ? "text-slate-300" : "text-brand-text-muted"
               } ${subtitleClassName}`}
             >
               {subtitle}
