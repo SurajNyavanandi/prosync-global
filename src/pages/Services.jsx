@@ -1,7 +1,8 @@
 import { ArrowUpRight, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageLayout } from "../components/layout/PageLayout";
-import { Badge, Button, SectionHeader, Reveal } from "../components/common";
+import { SectionHeader, Reveal } from "../components/common";
+import { Badge, Button, Card, CardContent, CardFooter, CardHeader, CardTitle, Separator } from "../components/ui";
 import { SERVICES_DATA } from "../data/servicesData";
 import { trackEvent, buildBreadcrumbSchema } from "../utils";
 
@@ -21,7 +22,8 @@ export default function Services() {
       {/* Hero */}
       <section className="py-16 sm:py-20 px-5 sm:px-8 border-b border-black/5 fintech-grid-bg">
         <div className="max-w-6xl mx-auto space-y-5">
-          <Badge variant="navy" dot>
+          <Badge>
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange" />
             Institutional Capabilities
           </Badge>
           <h1 className="type-hero text-brand-navy max-w-4xl">
@@ -31,22 +33,25 @@ export default function Services() {
             Prosync Global operates as an extended research team across public equities, private markets, transaction diligence, financial modelling, and ongoing portfolio monitoring.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Button
-              to="/contact"
-              variant="primary"
-              size="lg"
-              icon={ArrowUpRight}
-              onClick={() =>
-                trackEvent("cta_click", {
-                  cta: "discuss_research_requirements",
-                  location: "services_overview",
-                })
-              }
-            >
-              Discuss Your Research Requirements
+            <Button asChild variant="default" size="lg">
+              <Link
+                to="/contact"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    cta: "discuss_research_requirements",
+                    location: "services_overview",
+                  })
+                }
+              >
+                <span>Discuss Your Research Requirements</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
             </Button>
-            <Button to="/insights#sample-reports" variant="secondary" size="lg" icon={FileText}>
-              Request a Sample Report
+            <Button asChild variant="secondary" size="lg">
+              <Link to="/insights#sample-reports">
+                <FileText className="w-4 h-4" />
+                <span>Request a Sample Report</span>
+              </Link>
             </Button>
           </div>
         </div>
@@ -63,15 +68,16 @@ export default function Services() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES_DATA.map((service, idx) => (
             <Reveal key={service.slug} delay={idx * 45}>
-              <article className="h-full rounded-2xl border border-black/8 bg-white p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-2xs hover:border-brand-orange/40 hover:shadow-md transition-all">
-                <div className="space-y-3">
+              <Card className="h-full flex flex-col justify-between hover:border-brand-orange/40 hover:shadow-md hover:-translate-y-0.5">
+                <CardHeader className="space-y-3">
                   <span className="text-[11px] font-mono font-semibold text-brand-orange uppercase tracking-wider">
                     Vertical 0{idx + 1}
                   </span>
-                  <h2 className="type-card-title text-brand-navy font-semibold">{service.title}</h2>
+                  <CardTitle className="type-card-title">{service.title}</CardTitle>
                   <p className="type-body-sm leading-relaxed">{service.heroSummary}</p>
 
-                  <div className="pt-2 border-t border-black/6 space-y-1.5">
+                  <Separator className="my-2" />
+                  <div className="space-y-1.5">
                     <h3 className="text-[11px] font-mono uppercase tracking-wider text-brand-text-light font-semibold">
                       Key Deliverables
                     </h3>
@@ -83,12 +89,17 @@ export default function Services() {
                       ))}
                     </ul>
                   </div>
-                </div>
+                </CardHeader>
 
-                <Button to={service.to} variant="navy" size="sm" icon={ArrowUpRight} className="w-fit">
-                  View Scope &amp; FAQs
-                </Button>
-              </article>
+                <CardFooter>
+                  <Button asChild variant="navy" size="sm">
+                    <Link to={service.to}>
+                      <span>View Scope &amp; FAQs</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
             </Reveal>
           ))}
         </div>
@@ -108,13 +119,13 @@ export default function Services() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/who-we-serve"
-              className="px-4 py-2.5 rounded-full bg-white border border-black/10 text-xs font-semibold text-brand-navy hover:border-brand-orange hover:text-brand-orange transition-colors"
+              className="px-4 py-2.5 rounded-full bg-white border border-black/10 text-xs font-semibold text-brand-navy hover:border-brand-orange hover:text-brand-orange transition-colors shadow-2xs"
             >
               Who We Serve →
             </Link>
             <Link
               to="/insights#sample-reports"
-              className="px-4 py-2.5 rounded-full bg-white border border-black/10 text-xs font-semibold text-brand-navy hover:border-brand-orange hover:text-brand-orange transition-colors"
+              className="px-4 py-2.5 rounded-full bg-white border border-black/10 text-xs font-semibold text-brand-navy hover:border-brand-orange hover:text-brand-orange transition-colors shadow-2xs"
             >
               Illustrative Sample Reports →
             </Link>

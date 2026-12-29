@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   Menu,
@@ -13,51 +13,16 @@ import {
   ChevronRight,
   Layers,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { globalCompanyData } from "../../data/globalCompanyData";
 import { NAV_LINKS } from "../../constants/navigation";
 import { useScrollState } from "../../hooks/useScrollState";
 import { trackEvent } from "../../utils";
+import { Button, Sheet, SheetContent, SheetTitle, SheetTrigger, Separator } from "../ui";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { isScrolled } = useScrollState(20);
   const { pathname } = useLocation();
-
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      const scrollY = window.scrollY;
-      document.body.style.overflow = "hidden";
-      document.body.style.position = "fixed";
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.width = "100%";
-    } else {
-      const scrollY = document.body.style.top;
-      document.body.style.overflow = "";
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.width = "";
-      if (scrollY) {
-        window.scrollTo(0, parseInt(scrollY || "0", 10) * -1);
-      }
-    }
-    return () => {
-      document.body.style.overflow = "";
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.width = "";
-    };
-  }, [mobileMenuOpen]);
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape" && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mobileMenuOpen]);
 
   const drawerLinks = [
     { label: "Home", to: "/", icon: Building2, desc: "Your Extended Investment Research Team" },
@@ -74,126 +39,104 @@ export default function Navbar() {
   };
 
   return (
-    <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 w-full transition-colors duration-300 ${
-          isScrolled ? "py-3 glass-header shadow-2xs" : "py-4 sm:py-5 bg-white/75 backdrop-blur-md"
+    <header className="fixed top-3 left-4 right-4 z-40 pointer-events-none">
+      <div
+        className={`pointer-events-auto w-full max-w-6xl mx-auto px-4 sm:px-6 rounded-2xl transition-all duration-300 border border-black/8 flex items-center justify-between gap-4 ${
+          isScrolled
+            ? "py-2.5 bg-white/90 backdrop-blur-xl shadow-md"
+            : "py-3 bg-white/80 backdrop-blur-md shadow-sm"
         }`}
       >
-        <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
-          {/* Brand Wordmark & Logo */}
-          <Link
-            to="/"
-            className="flex items-center gap-2.5 sm:gap-3 group shrink-0 select-none py-1"
-            aria-label="Prosync Global Home"
+        {/* Brand Wordmark & Logo */}
+        <Link
+          to="/"
+          className="flex items-center gap-2.5 sm:gap-3 group shrink-0 select-none py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-xl"
+          aria-label="Prosync Global Home"
+        >
+          <div className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 flex items-center justify-center rounded-xl bg-white shadow-2xs border border-black/6 p-0.5">
+            <img
+              src={globalCompanyData.iconUrl}
+              alt="Prosync Global Logo"
+              className="w-full h-full object-contain rounded-lg"
+            />
+          </div>
+          <div className="flex flex-col">
+            <span className="text-[17px] sm:text-xl font-bold font-heading tracking-tight text-brand-navy group-hover:text-brand-orange transition-colors duration-200 leading-none">
+              Prosync
+            </span>
+            <span className="text-[9px] sm:text-[10px] font-mono tracking-[0.22em] text-brand-orange uppercase mt-0.5 font-semibold">
+              Global
+            </span>
+          </div>
+        </Link>
+
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-7 xl:gap-9" aria-label="Main Navigation">
+          {NAV_LINKS.map((link) => {
+            const active = isActiveLink(link.to);
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={`text-sm font-medium transition-colors duration-200 select-none whitespace-nowrap rounded-md px-1.5 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
+                  active
+                    ? "text-brand-orange font-semibold"
+                    : "text-brand-text-dark hover:text-brand-orange"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Desktop Right CTA + Cross-link */}
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <a
+            href={globalCompanyData.indiaDomain}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("cross_link_click", { target: "prosyncindia", location: "header" })}
+            className="text-xs font-medium text-brand-text-light hover:text-brand-navy transition-colors inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-black/8 bg-white/85 shadow-2xs hover:shadow-xs"
+            title="Visit Prosync India"
           >
-            <div className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 flex items-center justify-center">
-              <img
-                src={globalCompanyData.iconUrl}
-                alt="Prosync Global Logo"
-                className="w-full h-full object-contain rounded-lg"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[17px] sm:text-xl font-bold font-heading tracking-tight text-brand-navy group-hover:text-brand-orange transition-colors duration-200 leading-none">
-                Prosync
-              </span>
-              <span className="text-[9px] sm:text-[10px] font-mono tracking-[0.22em] text-brand-orange uppercase mt-0.5 font-semibold">
-                Global
-              </span>
-            </div>
-          </Link>
+            <Globe className="w-3.5 h-3.5 text-brand-navy" />
+            <span>Prosync India</span>
+          </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-9" aria-label="Main Navigation">
-            {NAV_LINKS.map((link) => {
-              const active = isActiveLink(link.to);
-              return (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className={`text-sm font-medium transition-colors duration-200 select-none whitespace-nowrap ${
-                    active
-                      ? "text-brand-orange font-semibold"
-                      : "text-brand-text-dark hover:text-brand-orange"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Desktop Right CTA + Cross-link */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <a
-              href={globalCompanyData.indiaDomain}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("cross_link_click", { target: "prosyncindia", location: "header" })}
-              className="text-xs font-medium text-brand-text-light hover:text-brand-navy transition-colors inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-black/8 bg-white/80"
-              title="Visit Prosync India"
-            >
-              <Globe className="w-3.5 h-3.5 text-brand-navy" />
-              <span>Prosync India</span>
-            </a>
-
+          <Button asChild variant="navy" size="default">
             <Link
               to="/contact"
               onClick={() => trackEvent("cta_click", { cta: "discuss_research_requirements", location: "header" })}
-              className="px-5 py-2 rounded-full text-xs font-bold font-heading text-white bg-brand-navy hover:bg-brand-orange transition-colors duration-200 inline-flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95 whitespace-nowrap"
             >
               <span>Discuss Your Research Requirements</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
-          </div>
+          </Button>
+        </div>
 
-          {/* Mobile / Tablet Right Controls */}
-          <div className="flex items-center gap-2.5 lg:hidden">
+        {/* Mobile / Tablet Right Controls using shadcn Sheet */}
+        <div className="flex items-center gap-2.5 lg:hidden">
+          <Button asChild variant="navy" size="sm" className="text-[11px] h-8 px-3.5">
             <Link
               to="/contact"
               onClick={() => trackEvent("cta_click", { cta: "discuss_mobile", location: "header" })}
-              className="px-3.5 py-1.5 rounded-full text-[11px] font-bold font-heading text-white bg-brand-navy hover:bg-brand-orange transition-colors active:scale-95 flex items-center justify-center cursor-pointer"
             >
               <span>Discuss</span>
             </Link>
+          </Button>
 
-            <button
-              onClick={() => setMobileMenuOpen(true)}
-              className="p-1.5 text-brand-navy hover:text-brand-orange transition-colors flex items-center justify-center cursor-pointer"
-              aria-label="Open Navigation Menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              <Menu className="w-6 h-6" />
-            </button>
-          </div>
-        </div>
-      </header>
+          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <button
+                className="p-1.5 text-brand-navy hover:text-brand-orange transition-colors flex items-center justify-center cursor-pointer rounded-lg"
+                aria-label="Open Navigation Menu"
+              >
+                <Menu className="w-6 h-6" />
+              </button>
+            </SheetTrigger>
 
-      {/* Mobile Side Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden flex justify-end">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/45 backdrop-blur-xs cursor-pointer"
-              aria-hidden="true"
-            />
-
-            <motion.aside
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 30, stiffness: 320 }}
-              className="relative w-[320px] max-w-[85vw] h-full bg-white/95 backdrop-blur-2xl shadow-2xl border-l border-black/8 flex flex-col justify-between overflow-hidden z-10"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Mobile Navigation"
-            >
+            <SheetContent aria-label="Mobile Navigation">
               <div className="px-5 pt-5 pb-4 border-b border-black/6 flex items-center justify-between bg-white/60">
                 <div className="flex items-center gap-2.5">
                   <div className="h-8 w-8 rounded-lg overflow-hidden bg-white p-0.5 border border-black/8 flex items-center justify-center">
@@ -204,9 +147,7 @@ export default function Navbar() {
                     />
                   </div>
                   <div>
-                    <span className="text-base font-bold font-heading text-brand-navy block leading-tight">
-                      Prosync
-                    </span>
+                    <SheetTitle className="leading-tight">Prosync</SheetTitle>
                     <span className="text-[9px] font-mono uppercase tracking-widest text-brand-orange block">
                       Global
                     </span>
@@ -273,8 +214,10 @@ export default function Navbar() {
                   );
                 })}
 
+                <Separator className="my-4" />
+
                 {/* Back-to-back link to Prosync India */}
-                <div className="pt-4 mt-4 border-t border-black/6 space-y-2">
+                <div className="space-y-2">
                   <span className="px-3 pb-1 text-[10px] font-mono uppercase tracking-[0.2em] text-brand-text-light font-bold block">
                     Prosync Group
                   </span>
@@ -294,19 +237,17 @@ export default function Navbar() {
               </div>
 
               <div className="p-4 border-t border-black/6 bg-white/90">
-                <Link
-                  to="/contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 px-4 rounded-xl text-xs font-bold font-heading text-white bg-brand-navy hover:bg-brand-orange transition-colors shadow-md flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
-                >
-                  <span>Discuss Your Research Requirements</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
+                <Button asChild variant="navy" className="w-full rounded-xl h-11">
+                  <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>
+                    <span>Discuss Your Research Requirements</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </Button>
               </div>
-            </motion.aside>
-          </div>
-        )}
-      </AnimatePresence>
-    </>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
   );
 }

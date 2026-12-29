@@ -1,6 +1,8 @@
 import { FileText, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { PageLayout } from "../components/layout/PageLayout";
-import { Badge, Button, SectionHeader } from "../components/common";
+import { SectionHeader } from "../components/common";
+import { Badge, Button, Card, CardContent, CardFooter, CardHeader, CardTitle, Separator } from "../components/ui";
 import { FEATURED_INSIGHTS_PREVIEW, SAMPLE_REPORTS_PREVIEW } from "../data/homeData";
 import {
   buildBreadcrumbSchema,
@@ -32,7 +34,8 @@ export default function Insights() {
     >
       <section className="py-16 sm:py-20 px-5 sm:px-8 border-b border-black/5 fintech-grid-bg">
         <div className="max-w-5xl mx-auto space-y-5">
-          <Badge variant="navy" dot>
+          <Badge>
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange" />
             Insights &amp; Samples
           </Badge>
           <h1 className="type-hero text-brand-navy">
@@ -53,21 +56,19 @@ export default function Insights() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {FEATURED_INSIGHTS_PREVIEW.map((item) => (
-            <article
-              key={item.slug}
-              className="rounded-2xl border border-black/8 bg-white p-6 flex flex-col justify-between gap-4 shadow-2xs"
-            >
-              <div className="space-y-2.5">
-                <Badge variant="navy" size="xs">
-                  {item.category}
-                </Badge>
-                <h2 className="type-card-title text-brand-navy font-semibold">{item.title}</h2>
+            <Card key={item.slug} className="flex flex-col justify-between hover:shadow-md">
+              <CardHeader className="space-y-2.5">
+                <Badge className="w-fit">{item.category}</Badge>
+                <CardTitle className="type-card-title">{item.title}</CardTitle>
                 <p className="type-body-sm">{item.summary}</p>
-              </div>
-              <div className="text-[11px] font-mono text-brand-text-light pt-2 border-t border-black/5">
-                Prosync Global Research Team • {item.date}
-              </div>
-            </article>
+              </CardHeader>
+              <CardFooter className="flex-col items-start gap-3">
+                <Separator />
+                <span className="text-[11px] font-mono text-brand-text-light">
+                  Prosync Global Research Team • {item.date}
+                </span>
+              </CardFooter>
+            </Card>
           ))}
         </div>
       </section>
@@ -82,33 +83,35 @@ export default function Insights() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {SAMPLE_REPORTS_PREVIEW.map((sample) => (
-              <div
-                key={sample.id}
-                className="rounded-2xl bg-white border border-black/8 p-6 flex flex-col justify-between gap-5"
-              >
-                <div className="space-y-2">
-                  <Badge variant="orange" size="xs">
+              <Card key={sample.id} className="flex flex-col justify-between hover:shadow-md">
+                <CardHeader className="space-y-2">
+                  <Badge variant="orange" className="w-fit">
                     {sample.label}
                   </Badge>
-                  <h3 className="type-card-title text-brand-navy font-semibold">{sample.title}</h3>
+                  <CardTitle className="type-card-title">{sample.title}</CardTitle>
                   <p className="type-body-sm">{sample.scope}</p>
-                </div>
-                <Button
-                  to={`/contact?service=${encodeURIComponent("Request a Sample Report")}`}
-                  variant="navy"
-                  size="sm"
-                  icon={FileText}
-                  onClick={() => trackSampleReportRequest(sample.id)}
-                >
-                  Request Sample
-                </Button>
-              </div>
+                </CardHeader>
+                <CardFooter>
+                  <Button asChild variant="navy" size="sm">
+                    <Link
+                      to={`/contact?service=${encodeURIComponent("Request a Sample Report")}`}
+                      onClick={() => trackSampleReportRequest(sample.id)}
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>Request Sample</span>
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
             ))}
           </div>
 
           <div className="pt-2">
-            <Button to="/contact" variant="primary" size="md" icon={ArrowUpRight}>
-              Discuss Your Research Requirements
+            <Button asChild variant="default" size="default">
+              <Link to="/contact">
+                <span>Discuss Your Research Requirements</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
             </Button>
           </div>
         </div>

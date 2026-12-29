@@ -2,15 +2,32 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Mail,
-  Globe,
-  ArrowUpRight,
   X as CloseIcon,
   FileText,
   AlertTriangle,
 } from "lucide-react";
 import { globalCompanyData } from "../../data/globalCompanyData";
 import { SERVICE_VERTICALS } from "../../constants/navigation";
-import { trackEvent } from "../../utils";
+
+const LinkedInIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+  </svg>
+);
+
+const InstagramIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </svg>
+);
+
+const XSocialIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
 
 export default function Footer() {
   const [activeModal, setActiveModal] = useState(null); // 'terms' | 'disclaimer' | null
@@ -24,46 +41,73 @@ export default function Footer() {
     { label: "Contact", to: "/contact" },
   ];
 
+  const socialLinks = [
+    {
+      label: "Prosync Global on LinkedIn",
+      href: "https://www.linkedin.com/company/prosyncglobal/",
+      icon: LinkedInIcon,
+      external: true,
+    },
+    {
+      label: "Prosync Global on Instagram",
+      href: "#",
+      icon: InstagramIcon,
+      external: false,
+    },
+    {
+      label: "Prosync Global on X",
+      href: "#",
+      icon: XSocialIcon,
+      external: false,
+    },
+    {
+      label: "Email Prosync Global",
+      href: `mailto:${globalCompanyData.email}`,
+      icon: Mail,
+      external: false,
+    },
+  ];
+
   return (
-    <footer className="w-full bg-[#EDF3F9] text-[#0f172a] border-t border-brand-navy/15 font-body antialiased mt-auto">
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-14 pb-10">
-        {/* Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-brand-navy/15">
+    <footer className="w-full bg-brand-navy text-white border-t border-white/10 font-body antialiased mt-auto">
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-10 pb-8">
+        {/* Main Grid: Minimalistic Institutional Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-white/10">
           {/* Column 1: Brand & Positioning */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 space-y-3.5">
             <Link to="/" className="inline-flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-lg overflow-hidden bg-white p-0.5 border border-black/8 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg overflow-hidden bg-white p-0.5 flex items-center justify-center">
                 <img
                   src={globalCompanyData.iconUrl}
                   alt="Prosync Global"
                   className="w-full h-full object-contain"
                 />
               </div>
-              <span className="text-2xl font-black font-heading tracking-tight text-brand-navy uppercase">
+              <span className="text-xl font-black font-heading tracking-tight text-white uppercase">
                 PROSYNC <span className="text-brand-orange">GLOBAL</span>
               </span>
             </Link>
 
-            <p className="text-xs sm:text-sm font-semibold font-heading text-brand-navy">
+            <p className="text-xs font-semibold font-heading text-slate-200">
               {globalCompanyData.tagline}
             </p>
 
-            <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed max-w-sm">
+            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
               An institutional investment research and decision-support partner for family offices, AIFs, private equity and venture capital firms, asset managers, hedge funds, and investment advisors.
             </p>
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-mono uppercase tracking-[0.18em] text-brand-navy font-bold">
+          <div className="lg:col-span-2 space-y-2.5">
+            <h4 className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-300 font-bold">
               Navigation
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-1.5">
               {quickLinks.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-xs sm:text-[13px] text-[#334155] hover:text-brand-orange hover:underline underline-offset-4 transition-colors leading-snug inline-block"
+                    className="text-xs text-slate-300 hover:text-brand-orange transition-colors leading-snug inline-block"
                   >
                     {link.label}
                   </Link>
@@ -73,16 +117,16 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Six Service Verticals */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-mono uppercase tracking-[0.18em] text-brand-navy font-bold">
+          <div className="lg:col-span-3 space-y-2.5">
+            <h4 className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-300 font-bold">
               Research Verticals
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-1.5">
               {SERVICE_VERTICALS.map((service) => (
                 <li key={service.slug}>
                   <Link
                     to={service.to}
-                    className="text-xs sm:text-[13px] text-[#334155] hover:text-brand-orange hover:underline underline-offset-4 transition-colors leading-snug inline-block"
+                    className="text-xs text-slate-300 hover:text-brand-orange transition-colors leading-snug inline-block"
                   >
                     {service.title}
                   </Link>
@@ -91,70 +135,72 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Contact & Back-to-Back Cross-Link */}
+          {/* Column 4: Connect & Social */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-mono uppercase tracking-[0.18em] text-brand-navy font-bold">
+            <h4 className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-300 font-bold">
               Connect
             </h4>
 
-            <div className="space-y-2.5 text-xs text-[#334155]">
-              <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-brand-orange shrink-0" />
-                <a
-                  href={`mailto:${globalCompanyData.email}`}
-                  className="hover:underline text-brand-navy font-medium"
-                >
-                  {globalCompanyData.email}
-                </a>
-              </div>
+            <div className="flex items-center gap-2 text-xs">
+              <Mail className="w-3.5 h-3.5 text-brand-orange shrink-0" />
+              <a
+                href={`mailto:${globalCompanyData.email}`}
+                className="text-slate-200 hover:text-brand-orange hover:underline font-medium transition-colors"
+              >
+                {globalCompanyData.email}
+              </a>
+            </div>
 
-              <div className="pt-2 space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-brand-text-light font-bold block">
-                  Prosync Group
-                </span>
-                <a
-                  href={globalCompanyData.indiaDomain}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent("cross_link_click", { target: "prosyncindia", location: "footer" })
-                  }
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-brand-navy/12 text-xs font-semibold text-brand-navy hover:border-brand-orange hover:text-brand-orange transition-colors"
-                >
-                  <Globe className="w-3.5 h-3.5 text-brand-orange" />
-                  <span>Prosync India (prosyncindia.com)</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+            <div className="pt-1 space-y-2">
+              <h4 className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-300 font-bold">
+                Social
+              </h4>
+              <div className="flex items-center gap-2.5">
+                {socialLinks.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      aria-label={item.label}
+                      {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      onClick={item.href === "#" ? (e) => e.preventDefault() : undefined}
+                      className="w-8 h-8 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center text-slate-200 hover:border-brand-orange hover:text-brand-orange hover:bg-white/10 transition-colors"
+                    >
+                      <Icon className="w-4 h-4" />
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </div>
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="pt-8 border-t border-brand-navy/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="font-mono text-[11px]">
             © {new Date().getFullYear()} Prosync Global. All rights reserved.
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
-            <Link to="/privacy-policy" className="hover:text-brand-navy hover:underline">
+            <Link to="/privacy-policy" className="hover:text-white hover:underline transition-colors">
               Privacy Policy
             </Link>
-            <span className="text-slate-300">•</span>
-            <Link to="/cookie-notice" className="hover:text-brand-navy hover:underline">
+            <span className="text-white/20">•</span>
+            <Link to="/cookie-notice" className="hover:text-white hover:underline transition-colors">
               Cookie Notice
             </Link>
-            <span className="text-slate-300">•</span>
+            <span className="text-white/20">•</span>
             <button
               onClick={() => setActiveModal("terms")}
-              className="hover:text-brand-navy hover:underline cursor-pointer"
+              className="hover:text-white hover:underline cursor-pointer transition-colors"
             >
               Terms of Use
             </button>
-            <span className="text-slate-300">•</span>
+            <span className="text-white/20">•</span>
             <button
               onClick={() => setActiveModal("disclaimer")}
-              className="hover:text-brand-navy hover:underline cursor-pointer"
+              className="hover:text-white hover:underline cursor-pointer transition-colors"
             >
               Disclaimer
             </button>
