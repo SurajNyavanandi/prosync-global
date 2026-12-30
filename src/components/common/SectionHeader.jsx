@@ -25,11 +25,11 @@ export default function SectionHeader({
           : "max-w-2xl"
       } ${className}`}
     >
-      <div className={`space-y-3 ${centered ? "text-center" : "text-left"}`}>
+      <div className={`space-y-2.5 ${centered ? "text-center" : "text-left"}`}>
         {eyebrow && (
           <Reveal delay={40}>
             <span
-              className={`text-xs font-medium tracking-[0.08em] uppercase block ${
+              className={`text-xs font-medium tracking-[0.06em] uppercase block ${
                 dark ? "text-slate-300" : "text-brand-text-light"
               }`}
             >
@@ -41,7 +41,7 @@ export default function SectionHeader({
         {title && (
           <Reveal delay={80}>
             <h2
-              className={`text-3xl sm:text-4xl lg:text-[2.625rem] font-semibold tracking-[-0.03em] font-heading leading-[1.12] [text-wrap:balance] ${
+              className={`text-2xl sm:text-3xl lg:text-[2.125rem] font-semibold tracking-[-0.028em] font-heading leading-[1.15] [text-wrap:balance] ${
                 dark ? "text-white" : "text-brand-navy"
               } ${titleClassName}`}
             >
@@ -53,7 +53,7 @@ export default function SectionHeader({
         {subtitle && (
           <Reveal delay={120}>
             <p
-              className={`text-base sm:text-[1.0625rem] font-normal font-body leading-[1.65] pt-0.5 ${
+              className={`text-sm sm:text-base font-normal font-body leading-[1.65] pt-0.5 ${
                 dark ? "text-slate-300" : "text-brand-text-muted"
               } ${subtitleClassName}`}
             >

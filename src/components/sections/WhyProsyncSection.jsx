@@ -2,7 +2,9 @@ import { CheckCircle2 } from "lucide-react";
 import { Section, SectionHeader, ZigzagRow } from "../common";
 import { Card } from "../ui";
 import { WHY_PROSYNC_PILLARS } from "../../data/homeData";
-const aboutArchitecture = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798545996/prosync-global/about_architecture_1798543815862.jpg";
+import { globalCompanyData } from "../../data/globalCompanyData";
+
+const { aboutArchitecture } = globalCompanyData.images;
 
 export default function WhyProsyncSection() {
   return (
@@ -14,7 +16,6 @@ export default function WhyProsyncSection() {
       >
         <div className="space-y-7">
           <SectionHeader
-            eyebrow="Why Prosync Global"
             title="Decision-Support Built on Analytical Rigour"
             subtitle="Designed for institutional investors who value precision, confidentiality, and transparent assumptions."
           />

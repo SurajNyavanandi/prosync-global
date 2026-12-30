@@ -27,6 +27,16 @@
     text-wrap: balance;
   }
 
+  .type-page-title {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.028em;
+    color: #0B1F33;
+    text-wrap: balance;
+  }
+
   .type-section-title {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-size: clamp(1.875rem, 3vw, 2.625rem);

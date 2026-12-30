@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useForm, Controller } from "react-hook-form";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -18,11 +17,34 @@ import { submitEnquiry } from "../../services/api";
 import { trackEnquirySubmit } from "../../utils";
 
 /**
+ * Build a pre-filled WhatsApp click-to-chat URL from enquiry form fields.
+ * Reads recipient number exclusively from VITE_WHATSAPP_NUMBER (digits only, country code included).
+ */
+function buildWhatsAppUrl(fields) {
+  const rawNumber = import.meta.env.VITE_WHATSAPP_NUMBER || "";
+  const phone = rawNumber.replace(/\D/g, "");
+  if (!phone) return "";
+
+  const lines = [
+    "New Institutional Enquiry — Prosync Global",
+    "",
+    `Full Name: ${fields.name}`,
+    `Company / Organisation: ${fields.company}`,
+    ...(fields.designation ? [`Designation: ${fields.designation}`] : []),
+    `Business Email: ${fields.businessEmail}`,
+    `Country: ${fields.country}`,
+    `Service Requirement: ${fields.serviceRequirement}`,
+    ...(fields.message ? [`Research Scope / Notes: ${fields.message}`] : []),
+  ];
+
+  return `https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+/**
  * Reusable ContactForm powered by react-hook-form and Radix UI primitives.
  * Preserves all existing fields, labels, placeholders, honeypot, and submission flow verbatim.
  */
 export default function ContactForm({ preselectedService }) {
-  const navigate = useNavigate();
   const [submitError, setSubmitError] = useState("");
 
   const {
@@ -49,18 +71,25 @@ export default function ContactForm({ preselectedService }) {
     // Honeypot spam check
     if (data.website) return;
 
+    const payload = {
+      name: data.name.trim(),
+      company: data.company.trim(),
+      designation: data.designation.trim(),
+      businessEmail: data.businessEmail.trim(),
+      country: data.country.trim(),
+      serviceRequirement: data.serviceRequirement,
+      message: data.message.trim(),
+    };
+
     try {
-      await submitEnquiry({
-        name: data.name.trim(),
-        company: data.company.trim(),
-        designation: data.designation.trim(),
-        businessEmail: data.businessEmail.trim(),
-        country: data.country.trim(),
-        serviceRequirement: data.serviceRequirement,
-        message: data.message.trim(),
-      });
-      trackEnquirySubmit(data.serviceRequirement, data.country.trim());
-      navigate("/thank-you");
+      await submitEnquiry(payload);
+      trackEnquirySubmit(data.serviceRequirement, payload.country);
+      const whatsappUrl = buildWhatsAppUrl(payload);
+      if (!whatsappUrl) {
+        setSubmitError("Unable to open WhatsApp. Please contact us via email.");
+        return;
+      }
+      window.location.assign(whatsappUrl);
     } catch (err) {
       setSubmitError(err.message || "Unable to submit your enquiry. Please try again.");
     }
@@ -78,7 +107,7 @@ export default function ContactForm({ preselectedService }) {
         {...register("website")}
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         <div className="space-y-2">
           <Label htmlFor="name">Full Name *</Label>
           <Input
@@ -112,7 +141,7 @@ export default function ContactForm({ preselectedService }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         <div className="space-y-2">
           <Label htmlFor="designation">Designation</Label>
           <Input
@@ -144,7 +173,7 @@ export default function ContactForm({ preselectedService }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         <div className="space-y-2">
           <Label htmlFor="country">Country *</Label>
           <Input
@@ -206,7 +235,7 @@ export default function ContactForm({ preselectedService }) {
           variant="navy"
           size="lg"
           disabled={isSubmitting}
-          className="active:scale-[0.98]"
+          className="w-full sm:w-auto min-h-11 active:scale-[0.98]"
         >
           <span>{isSubmitting ? "Submitting..." : "Submit Enquiry"}</span>
           <ArrowUpRight className="w-4 h-4" />

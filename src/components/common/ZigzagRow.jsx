@@ -16,14 +16,14 @@ export default function ZigzagRow({
 }) {
   return (
     <div
-      className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center ${className}`}
+      className={`grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-center ${className}`}
     >
       {/* Visual Slot */}
       <motion.div
-        initial={{ opacity: 0, x: reverse ? 24 : -24 }}
-        whileInView={{ opacity: 1, x: 0 }}
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         className={`lg:col-span-6 ${reverse ? "lg:order-2" : "lg:order-1"}`}
       >
         <div

@@ -31,6 +31,24 @@ export const globalCompanyData = {
     "512": "https://res.cloudinary.com/dfr0zghtc/image/upload/v1798439755/prosync-global-icon-512_xon1ie.png",
     "1024": "https://res.cloudinary.com/dfr0zghtc/image/upload/v1798439755/prosync-global-icon-1024_z8asxx.png",
   },
+  images: {
+    aboutArchitecture:
+      "https://res.cloudinary.com/dfr0zghtc/image/upload/v1798545996/prosync-global/about_architecture_1798543815862.jpg",
+    approachArchitecture:
+      "https://res.cloudinary.com/dfr0zghtc/image/upload/v1798545998/prosync-global/approach_architecture_1798543816087.jpg",
+    ctaArchitecture:
+      "https://res.cloudinary.com/dfr0zghtc/image/upload/v1798545999/prosync-global/cta_architecture_1798543817296.jpg",
+    heroArchitecture:
+      "https://res.cloudinary.com/dfr0zghtc/image/upload/v1798546000/prosync-global/hero_architecture_1798543817316.jpg",
+    zigzagAnalytics:
+      "https://res.cloudinary.com/dfr0zghtc/image/upload/v1798546001/prosync-global/zigzag_analytics_1798545069880.jpg",
+    zigzagGlobal:
+      "https://res.cloudinary.com/dfr0zghtc/image/upload/v1798546003/prosync-global/zigzag_global_1798545070519.jpg",
+    zigzagMarkets:
+      "https://res.cloudinary.com/dfr0zghtc/image/upload/v1798546004/prosync-global/zigzag_markets_1798545069851.jpg",
+    zigzagResearch:
+      "https://res.cloudinary.com/dfr0zghtc/image/upload/v1798546005/prosync-global/zigzag_research_1798545069205.jpg",
+  },
   email: "research@prosyncindia.com",
   indiaEmail: "docs.1@prosyncindia.com",
   phone: "+91 9951445544",

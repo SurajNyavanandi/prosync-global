@@ -20,7 +20,7 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`py-20 sm:py-24 px-6 sm:px-10 lg:px-12 ${variants[variant] || variants.light} ${className}`}
+      className={`py-12 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 ${variants[variant] || variants.light} ${className}`}
     >
       <div className={`max-w-7xl mx-auto ${containerClassName}`}>{children}</div>
     </section>

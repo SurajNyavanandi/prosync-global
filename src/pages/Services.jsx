@@ -15,12 +15,16 @@ import { PageLayout } from "../components/layout/PageLayout";
 import { Button, Card, CardHeader, CardTitle, CardDescription, CardFooter } from "../components/ui";
 import { SERVICES_DATA } from "../data/servicesData";
 import { trackEvent, buildBreadcrumbSchema } from "../utils";
-const heroArchitecture = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798546000/prosync-global/hero_architecture_1798543817316.jpg";
-const zigzagResearch = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798546005/prosync-global/zigzag_research_1798545069205.jpg";
-const zigzagMarkets = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798546004/prosync-global/zigzag_markets_1798545069851.jpg";
-const zigzagAnalytics = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798546001/prosync-global/zigzag_analytics_1798545069880.jpg";
-const zigzagGlobal = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798546003/prosync-global/zigzag_global_1798545070519.jpg";
-const aboutArchitecture = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798545996/prosync-global/about_architecture_1798543815862.jpg";
+import { globalCompanyData } from "../data/globalCompanyData";
+
+const {
+  heroArchitecture,
+  zigzagResearch,
+  zigzagMarkets,
+  zigzagAnalytics,
+  zigzagGlobal,
+  aboutArchitecture,
+} = globalCompanyData.images;
 
 const CARD_MEDIA = [
   { icon: TrendingUp, img: heroArchitecture, alt: "Contemporary limestone and glass building facade" },
@@ -44,22 +48,14 @@ export default function Services() {
       canonical="https://global.prosyncindia.com/services"
       jsonLd={servicesBreadcrumb}
     >
-      {/* Simple Light Neutral Gray Header Band */}
-      <section className="py-14 sm:py-20 px-6 sm:px-10 lg:px-12 bg-neutral-50 border-b border-neutral-200/80">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <nav aria-label="Breadcrumb" className="text-xs text-neutral-500 flex items-center gap-1.5">
-            <Link to="/" className="hover:text-brand-navy transition-colors">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-neutral-700">Services</span>
-          </nav>
-
-          <h1 className="type-hero text-brand-navy max-w-4xl">
+      {/* Clean Inner Page Header Band */}
+      <section className="py-7 sm:py-9 px-4 sm:px-8 lg:px-12 bg-neutral-50 border-b border-neutral-200/80">
+        <div className="max-w-7xl mx-auto space-y-2.5">
+          <h1 className="type-page-title text-brand-navy max-w-3xl">
             Six Specialized Investment Research Verticals
           </h1>
 
-          <p className="type-body-lead max-w-3xl text-neutral-600">
+          <p className="text-sm sm:text-base max-w-2xl text-neutral-600 leading-[1.6]">
             Prosync Global operates as an extended research team across public equities, private markets, transaction diligence, financial modelling, and ongoing portfolio monitoring.
           </p>
 
@@ -89,16 +85,8 @@ export default function Services() {
       </section>
 
       {/* Staggered 3-Column Rounded-2xl Card Grid */}
-      <section className="py-16 sm:py-24 px-6 sm:px-10 lg:px-12 bg-white">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="space-y-2 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-heading font-semibold tracking-[-0.025em] text-brand-navy">
-              Select a Research Practice
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-600 leading-[1.65]">
-              Each vertical has a dedicated scope, standard deliverables, and engagement model.
-            </p>
-          </div>
+      <section className="py-8 sm:py-12 px-4 sm:px-8 lg:px-12 bg-white">
+        <div className="max-w-7xl mx-auto">
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {SERVICES_DATA.map((service, idx) => {
@@ -106,10 +94,10 @@ export default function Services() {
               return (
                 <motion.div
                   key={service.slug}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 8 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                   className="h-full"
                 >
                   <Card className="group h-full flex flex-col overflow-hidden">
@@ -122,13 +110,8 @@ export default function Services() {
                       />
                     </div>
                     <CardHeader className="flex-1 space-y-3">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-neutral-100 text-brand-navy flex items-center justify-center shrink-0">
-                          <Icon className="w-4 h-4 stroke-[1.75]" />
-                        </div>
-                        <span className="text-xs font-mono text-neutral-400 tabular-nums">
-                          Vertical 0{idx + 1}
-                        </span>
+                      <div className="w-8 h-8 rounded-lg bg-neutral-100 text-brand-navy flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4 stroke-[1.75]" />
                       </div>
                       <CardTitle className="text-lg leading-snug">
                         {service.title}
@@ -166,28 +149,23 @@ export default function Services() {
       </section>
 
       {/* Footer Contextual Links */}
-      <section className="py-14 px-6 sm:px-10 lg:px-12 bg-neutral-50 border-t border-neutral-200/80">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-2xl">
-            <h2 className="text-lg sm:text-xl font-heading font-semibold text-brand-navy">
-              Explore by Client Type or Review Illustrative Deliverables
-            </h2>
-            <p className="text-sm text-neutral-600">
-              See how our research vertical capabilities map to Family Offices, PE/VC funds, AIFs, Asset Managers, and Hedge Funds.
-            </p>
-          </div>
+      <section className="py-8 sm:py-10 px-4 sm:px-8 lg:px-12 bg-neutral-50 border-t border-neutral-200/80">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <h2 className="text-lg sm:text-xl font-heading font-semibold text-brand-navy max-w-xl">
+            Explore by Client Type or Sample Reports
+          </h2>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               to="/who-we-serve"
-              className="px-5 py-2.5 rounded-full bg-white border border-neutral-200 text-xs font-semibold text-brand-navy hover:border-brand-navy transition-colors inline-flex items-center gap-1"
+              className="px-5 py-2.5 rounded-full bg-white border border-neutral-200 shadow-[0_1px_3px_rgba(11,31,51,0.05)] text-xs font-semibold text-brand-navy hover:border-brand-navy transition-colors inline-flex items-center gap-1"
             >
               <span>Who We Serve →</span>
             </Link>
             <Link
               to="/insights#sample-reports"
-              className="px-5 py-2.5 rounded-full bg-white border border-neutral-200 text-xs font-semibold text-brand-navy hover:border-brand-navy transition-colors inline-flex items-center gap-1"
+              className="px-5 py-2.5 rounded-full bg-white border border-neutral-200 shadow-[0_1px_3px_rgba(11,31,51,0.05)] text-xs font-semibold text-brand-navy hover:border-brand-navy transition-colors inline-flex items-center gap-1"
             >
-              <span>Illustrative Sample Reports →</span>
+              <span>Sample Reports →</span>
             </Link>
           </div>
         </div>

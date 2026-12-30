@@ -4,26 +4,28 @@ import { motion } from "framer-motion";
 import { Button } from "../ui";
 import CodeWindow from "./CodeWindow";
 import IconOrbit from "./IconOrbit";
-const heroArchitecture = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798546000/prosync-global/hero_architecture_1798543817316.jpg";
+import { globalCompanyData } from "../../data/globalCompanyData";
 import { trackEvent } from "../../utils";
+
+const { heroArchitecture } = globalCompanyData.images;
 
 export default function HomeHero() {
   return (
     <section className="relative bg-white border-b border-black/6">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-14 sm:pt-20 pb-12 sm:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-8 sm:pt-16 lg:pt-20 pb-10 sm:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Typographic Anchor */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 space-y-7 text-left"
+            className="lg:col-span-6 space-y-5 sm:space-y-7 text-left"
           >
             <p className="text-xs font-medium tracking-[0.1em] uppercase text-brand-text-light">
               Institutional Investment Research Partner
             </p>
 
-            <h1 className="font-heading text-[2.65rem] sm:text-[3.5rem] lg:text-[4rem] leading-[1.05] tracking-[-0.035em] text-brand-navy [text-wrap:balance]">
+            <h1 className="font-heading text-[2rem] sm:text-[3.25rem] lg:text-[4rem] leading-[1.08] sm:leading-[1.05] tracking-[-0.035em] text-brand-navy [text-wrap:balance]">
               <span className="font-light block text-brand-slate">
                 Your Extended
               </span>

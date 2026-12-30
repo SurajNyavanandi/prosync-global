@@ -1,1 +1,0 @@
-export { submitEnquiry } from "./api";

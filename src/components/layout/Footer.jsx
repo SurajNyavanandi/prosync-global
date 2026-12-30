@@ -70,7 +70,7 @@ export default function Footer() {
 
   return (
     <footer className="w-full bg-brand-navy text-white font-body antialiased mt-auto">
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-5 pb-4">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-5 pb-4">
         {/* Main Grid: Ultra-Compact Institutional Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-3 pb-4 border-b border-white/12 items-start">
           {/* Column 1: Brand & Positioning */}
@@ -180,7 +180,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Prosync Global. All rights reserved.
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 font-medium">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5 font-medium">
             <Link to="/privacy-policy" className="hover:text-white hover:underline transition-colors">
               Privacy Policy
             </Link>

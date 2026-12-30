@@ -11,13 +11,15 @@ import {
   Card,
 } from "../components/ui";
 import { SERVICES_DATA } from "../data/servicesData";
-const zigzagResearch = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798546005/prosync-global/zigzag_research_1798545069205.jpg";
+import { globalCompanyData } from "../data/globalCompanyData";
 import {
   trackEvent,
   buildBreadcrumbSchema,
   buildServiceSchema,
   buildFaqSchema,
 } from "../utils";
+
+const { zigzagResearch } = globalCompanyData.images;
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -41,24 +43,12 @@ export default function ServiceDetail() {
       canonical={`https://global.prosyncindia.com${service.to}`}
       jsonLd={serviceSchemas}
     >
-      {/* Simple Light Neutral Gray Header Band */}
-      <section className="py-14 sm:py-20 px-6 sm:px-10 lg:px-12 bg-neutral-50 border-b border-neutral-200/80">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-neutral-500">
-            <Link to="/" className="hover:text-brand-navy transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link to="/services" className="hover:text-brand-navy transition-colors">
-              Services
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-neutral-700">{service.shortTitle}</span>
-          </nav>
+      {/* Clean Inner Page Header Band */}
+      <section className="py-7 sm:py-9 px-4 sm:px-8 lg:px-12 bg-neutral-50 border-b border-neutral-200/80">
+        <div className="max-w-7xl mx-auto space-y-2.5">
+          <h1 className="type-page-title text-brand-navy max-w-3xl">{service.title}</h1>
 
-          <h1 className="type-hero text-brand-navy max-w-4xl">{service.title}</h1>
-
-          <p className="type-body-lead max-w-3xl text-neutral-600">{service.heroSummary}</p>
+          <p className="text-sm sm:text-base max-w-2xl text-neutral-600 leading-[1.6]">{service.heroSummary}</p>
 
           <div className="flex flex-wrap gap-3 pt-2">
             <Button asChild variant="navy" size="lg" className="active:scale-[0.98]">
@@ -86,8 +76,8 @@ export default function ServiceDetail() {
       </section>
 
       {/* Scope & Deliverables Elevated Cards */}
-      <section className="py-16 sm:py-24 px-6 sm:px-10 lg:px-12 bg-white">
-        <div className="max-w-7xl mx-auto space-y-16">
+      <section className="py-8 sm:py-12 px-4 sm:px-8 lg:px-12 bg-white">
+        <div className="max-w-7xl mx-auto space-y-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             <Card className="h-full p-6 sm:p-8 space-y-5">
               <h2 className="text-xl sm:text-2xl font-heading font-semibold tracking-[-0.02em] text-brand-navy">
@@ -126,10 +116,7 @@ export default function ServiceDetail() {
           >
             <div className="space-y-6">
               <div className="space-y-3">
-                <span className="text-xs font-medium text-neutral-500 block">
-                  Engagement Approach
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-heading font-semibold tracking-[-0.02em] text-brand-navy">
+                <h2 className="text-xl sm:text-2xl font-heading font-semibold tracking-[-0.02em] text-brand-navy">
                   Integrated With Your Investment Workflow
                 </h2>
                 <p className="text-sm sm:text-base text-neutral-600 leading-[1.7]">
@@ -169,16 +156,11 @@ export default function ServiceDetail() {
       </section>
 
       {/* FAQs using Radix Accordion */}
-      <section className="py-16 sm:py-24 px-6 sm:px-10 lg:px-12 bg-neutral-50 border-y border-neutral-200/80">
-        <div className="max-w-4xl mx-auto space-y-10">
-          <div className="space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-heading font-semibold tracking-[-0.025em] text-brand-navy">
-              {service.shortTitle} FAQs
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-600">
-              Clear answers on scope, deliverables, and engagement structure.
-            </p>
-          </div>
+      <section className="py-8 sm:py-12 px-4 sm:px-8 lg:px-12 bg-neutral-50 border-y border-neutral-200/80">
+        <div className="max-w-4xl mx-auto space-y-6">
+          <h2 className="text-xl sm:text-2xl font-heading font-semibold tracking-[-0.025em] text-brand-navy">
+            {service.shortTitle} FAQs
+          </h2>
 
           <Accordion type="single" collapsible defaultValue="faq-0" className="border-t border-neutral-200">
             {service.faqs.map((faq, idx) => (
@@ -192,8 +174,8 @@ export default function ServiceDetail() {
       </section>
 
       {/* Related Services Elevated Cards */}
-      <section className="py-16 sm:py-20 px-6 sm:px-10 lg:px-12 bg-white">
-        <div className="max-w-7xl mx-auto space-y-8">
+      <section className="py-8 sm:py-12 px-4 sm:px-8 lg:px-12 bg-white">
+        <div className="max-w-7xl mx-auto space-y-5">
           <h2 className="text-xl font-heading font-semibold text-brand-navy">
             Related Research Verticals &amp; Resources
           </h2>
@@ -202,9 +184,6 @@ export default function ServiceDetail() {
               <Link key={rel.slug} to={rel.to} className="group block h-full">
                 <Card className="h-full p-6 space-y-2.5 flex flex-col justify-between">
                   <div className="space-y-2">
-                    <span className="text-xs font-medium text-neutral-500 block">
-                      Related Service
-                    </span>
                     <h3 className="text-base font-heading font-semibold text-brand-navy">
                       {rel.title}
                     </h3>
@@ -220,14 +199,11 @@ export default function ServiceDetail() {
             <Link to="/insights#sample-reports" className="group block h-full">
               <Card className="h-full p-6 space-y-2.5 flex flex-col justify-between">
                 <div className="space-y-2">
-                  <span className="text-xs font-medium text-neutral-500 block">
-                    Illustrative Samples
-                  </span>
                   <h3 className="text-base font-heading font-semibold text-brand-navy">
                     Explore Insights &amp; Sample Reports
                   </h3>
                   <p className="text-sm text-neutral-600 leading-relaxed">
-                    Review illustrative deliverable formats and research perspectives.
+                    Review deliverable formats and research perspectives.
                   </p>
                 </div>
                 <ChevronRight className="w-4 h-4 text-neutral-400 group-hover:text-brand-navy group-hover:translate-x-0.5 transition-all" />

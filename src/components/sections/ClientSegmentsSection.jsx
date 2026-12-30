@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import { Section, SectionHeader, ZigzagRow } from "../common";
 import { Button, Card, CardContent } from "../ui";
 import { WHO_WE_SERVE_SEGMENTS, PRIORITY_MARKETS } from "../../data/whoWeServeData";
-const zigzagMarkets = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798546004/prosync-global/zigzag_markets_1798545069851.jpg";
+import { globalCompanyData } from "../../data/globalCompanyData";
+
+const { zigzagMarkets } = globalCompanyData.images;
 
 export default function ClientSegmentsSection() {
   return (
@@ -15,7 +17,6 @@ export default function ClientSegmentsSection() {
       >
         <div className="space-y-7">
           <SectionHeader
-            eyebrow="Who We Serve"
             title="Built for Institutional Capital"
             subtitle="Partnering with investment organisations across India, the Middle East, Singapore, and international financial centres."
           />
@@ -63,16 +64,13 @@ export default function ClientSegmentsSection() {
             <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0 text-white">
               <Globe className="w-4 h-4 stroke-[1.75]" />
             </div>
-            <div className="space-y-1.5">
-              <span className="text-xs font-medium tracking-[0.08em] uppercase text-slate-300 block">
+            <div className="space-y-1">
+              <span className="text-xs font-medium tracking-[0.06em] uppercase text-slate-300 block">
                 Priority Markets
               </span>
               <h3 className="text-lg sm:text-xl font-heading font-semibold text-white">
                 {PRIORITY_MARKETS.map((m) => m.region).join(" • ")}
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Cross-border institutional research delivery supporting investment mandates across key global financial centres.
-              </p>
             </div>
           </div>
           <Link

@@ -9,12 +9,14 @@ import {
   WhyProsyncSection,
   FeaturedInsightsSection,
 } from "../components/sections";
-const ctaArchitecture = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798545999/prosync-global/cta_architecture_1798543817296.jpg";
+import { globalCompanyData } from "../data/globalCompanyData";
 import {
   trackEvent,
   buildOrganizationSchema,
   buildWebSiteSchema,
 } from "../utils";
+
+const { ctaArchitecture } = globalCompanyData.images;
 
 export default function Home() {
   const homeSchemas = [buildOrganizationSchema(), buildWebSiteSchema()];
@@ -42,7 +44,6 @@ export default function Home() {
         >
           <div className="space-y-6">
             <SectionHeader
-              eyebrow="Start a Conversation"
               title="Scale Your Research Bandwidth"
               subtitle="Discuss dedicated analyst support, IC memo preparation, or transaction diligence with our team."
             />

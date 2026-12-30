@@ -46,11 +46,11 @@ export default function Navbar() {
           : "bg-white border-black/8"
       }`}
     >
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 h-[72px] flex items-center justify-between gap-6">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-[72px] flex items-center justify-between gap-3 sm:gap-6">
         {/* Brand Wordmark & Logo */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 group shrink-0 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy rounded-lg whitespace-nowrap"
+          className="flex items-center gap-2 sm:gap-2.5 group shrink-0 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy rounded-lg whitespace-nowrap"
           aria-label="Prosync Global Home"
         >
           <img
@@ -58,7 +58,7 @@ export default function Navbar() {
             alt="Prosync Global Logo"
             className="h-7 w-7 object-contain shrink-0"
           />
-          <span className="text-[19px] font-semibold font-heading tracking-[-0.025em] text-brand-navy">
+          <span className="text-[17px] sm:text-[19px] font-semibold font-heading tracking-[-0.025em] text-brand-navy">
             Prosync <span className="font-normal text-brand-text-muted">Global</span>
           </span>
         </Link>
@@ -128,7 +128,7 @@ export default function Navbar() {
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
               <button
-                className="p-1.5 text-brand-navy hover:text-brand-orange transition-colors flex items-center justify-center cursor-pointer rounded-lg"
+                className="min-w-[44px] min-h-[44px] p-2 text-brand-navy hover:text-brand-orange transition-colors flex items-center justify-center cursor-pointer rounded-lg"
                 aria-label="Open Navigation Menu"
               >
                 <Menu className="w-6 h-6" />

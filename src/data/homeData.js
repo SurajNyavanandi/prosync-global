@@ -59,7 +59,6 @@ export const FEATURED_INSIGHTS_PREVIEW = [
     title: "Evaluating Earnings Quality & Cash Conversion in Listed Mid-Caps",
     summary:
       "A structured framework for separating reported EBITDA growth from underlying operating cash flow and working-capital discipline.",
-    date: "Published • Illustrative Research Note",
   },
   {
     slug: "commercial-due-diligence-for-growth-stage-deals",
@@ -67,7 +66,6 @@ export const FEATURED_INSIGHTS_PREVIEW = [
     title: "Commercial Due Diligence Checkpoints for Growth-Stage Transactions",
     summary:
       "Key customer concentration, unit-economics, and market-sizing tests for investment committees evaluating private-market deals.",
-    date: "Published • Illustrative Research Note",
   },
   {
     slug: "scenario-modelling-under-rate-volatility",
@@ -75,27 +73,23 @@ export const FEATURED_INSIGHTS_PREVIEW = [
     title: "Building Decision-Ready Sensitivity & Scenario Models for IC Memos",
     summary:
       "Structuring three-statement models and valuation bridges so investment committees can test downside resilience rapidly.",
-    date: "Published • Illustrative Research Note",
   },
 ];
 
 export const SAMPLE_REPORTS_PREVIEW = [
   {
     id: "sample-equity-note",
-    label: "Illustrative Sample Report",
-    title: "Listed Equity Initiating Coverage Note (Illustrative)",
+    title: "Listed Equity Initiating Coverage Note",
     scope: "Fundamental thesis, 3-statement model summary, DCF & peer multiples.",
   },
   {
     id: "sample-ic-memo",
-    label: "Illustrative Sample Report",
-    title: "Private Equity Investment Committee Memo (Illustrative)",
+    title: "Private Equity Investment Committee Memo",
     scope: "Deal overview, commercial diligence findings, risk-return & sensitivity matrix.",
   },
   {
     id: "sample-portfolio-pack",
-    label: "Illustrative Sample Report",
-    title: "Quarterly Portfolio Monitoring & Valuation Pack (Illustrative)",
+    title: "Quarterly Portfolio Monitoring & Valuation Pack",
     scope: "KPI tracking, covenant & exposure summary, and investor reporting layout.",
   },
 ];

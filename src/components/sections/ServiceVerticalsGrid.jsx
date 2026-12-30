@@ -27,7 +27,6 @@ export default function ServiceVerticalsGrid() {
   return (
     <Section variant="surface" containerClassName="space-y-12">
       <SectionHeader
-        eyebrow="Research Verticals"
         title="Six Dedicated Investment Research Practices"
         subtitle="Structured analytical support built for investment committees, deal teams, and portfolio managers."
         action={

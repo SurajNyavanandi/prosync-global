@@ -13,8 +13,9 @@ import {
 } from "../components/ui";
 import { WHO_WE_SERVE_SEGMENTS, PRIORITY_MARKETS } from "../data/whoWeServeData";
 import { buildBreadcrumbSchema } from "../utils";
-const zigzagMarkets = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798546004/prosync-global/zigzag_markets_1798545069851.jpg";
-const zigzagAnalytics = "https://res.cloudinary.com/dfr0zghtc/image/upload/f_auto,q_auto/v1798546001/prosync-global/zigzag_analytics_1798545069880.jpg";
+import { globalCompanyData } from "../data/globalCompanyData";
+
+const { zigzagMarkets, zigzagAnalytics } = globalCompanyData.images;
 
 export default function WhoWeServe() {
   const { segment } = useParams();
@@ -43,27 +44,19 @@ export default function WhoWeServe() {
       canonical="https://global.prosyncindia.com/who-we-serve"
       jsonLd={breadcrumb}
     >
-      {/* Simple Light Neutral Gray Header Band */}
-      <section className="py-14 sm:py-20 px-6 sm:px-10 lg:px-12 bg-neutral-50 border-b border-neutral-200/80">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <nav aria-label="Breadcrumb" className="text-xs text-neutral-500 flex items-center gap-1.5">
-            <Link to="/" className="hover:text-brand-navy transition-colors">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-neutral-700">Who We Serve</span>
-          </nav>
+      {/* Clean Inner Page Header Band */}
+      <section className="py-7 sm:py-9 px-4 sm:px-8 lg:px-12 bg-neutral-50 border-b border-neutral-200/80">
+        <div className="max-w-7xl mx-auto space-y-2">
+          <h1 className="type-page-title text-brand-navy">Who We Serve</h1>
 
-          <h1 className="type-hero text-brand-navy">Who We Serve</h1>
-
-          <p className="type-body-lead max-w-3xl text-neutral-600">
+          <p className="text-sm sm:text-base max-w-2xl text-neutral-600 leading-[1.6]">
             Dedicated institutional research, deal evaluation, and portfolio monitoring tailored to the workflows of public and private-market investors.
           </p>
         </div>
       </section>
 
       {/* Pure White Radix Tabs with Alternating ZigzagRow Content */}
-      <section className="py-16 sm:py-24 px-6 sm:px-10 lg:px-12 bg-white">
+      <section className="py-7 sm:py-10 px-4 sm:px-8 lg:px-12 bg-white">
         <div className="max-w-7xl mx-auto">
           <Tabs value={activeTab} onValueChange={setSelectedTab}>
             <TabsList>
@@ -76,17 +69,14 @@ export default function WhoWeServe() {
 
             {WHO_WE_SERVE_SEGMENTS.map((item, idx) => (
               <TabsContent key={item.slug} value={item.slug} id={item.slug}>
-                <div className="pt-4">
+                <div>
                   <ZigzagRow
                     image={idx % 2 === 0 ? zigzagMarkets : zigzagAnalytics}
                     imageAlt="Institutional architectural backdrop"
                     reverse={idx % 2 === 1}
                   >
-                    <div className="space-y-5">
-                      <span className="text-xs font-mono text-neutral-400 tabular-nums block">
-                        Client Segment 0{idx + 1}
-                      </span>
-                      <h2 className="text-2xl sm:text-3xl font-heading font-semibold tracking-[-0.025em] text-brand-navy leading-tight">
+                    <div className="space-y-4">
+                      <h2 className="text-xl sm:text-2xl font-heading font-semibold tracking-tight text-brand-navy leading-tight">
                         {item.title}
                       </h2>
                       <p className="text-sm font-medium text-neutral-600 leading-relaxed">
@@ -125,16 +115,11 @@ export default function WhoWeServe() {
       </section>
 
       {/* Priority Markets Cards */}
-      <section id="markets" className="py-16 sm:py-24 px-6 sm:px-10 lg:px-12 bg-neutral-50 border-t border-neutral-200/80">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="space-y-2 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-heading font-semibold tracking-[-0.025em] text-brand-navy">
-              Priority Markets
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-600 leading-[1.65]">
-              Remote institutional research delivery supporting investment teams across India, the Middle East, Singapore, and global financial centres.
-            </p>
-          </div>
+      <section id="markets" className="py-8 sm:py-12 px-4 sm:px-8 lg:px-12 bg-neutral-50 border-t border-neutral-200/80">
+        <div className="max-w-7xl mx-auto space-y-6">
+          <h2 className="text-xl sm:text-2xl font-heading font-semibold tracking-tight text-brand-navy">
+            Priority Markets
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {PRIORITY_MARKETS.map((market) => (
